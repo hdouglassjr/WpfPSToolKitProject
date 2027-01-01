@@ -101,8 +101,8 @@ function Import-Xaml {
                 }
             }
 
-            [pscustomobject]@{
-                PSTypeName = 'PowerShell.WPF.XamlWindow'
+            [PSCustomObject]@{
+                 PSTypeName = 'PowerShell.WPF.XamlWindow'
                 MainWindow = $mainWindow
                 Controls   = $controls
             }

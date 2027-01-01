@@ -1,0 +1,8 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:alias="http://schemas.microsoft.com/winfx/2006/xaml"
+        alias:Name="RootWindow">
+    <StackPanel Name="Layout">
+        <Button alias:Name="SaveButton" Content="Save" />
+        <TextBox Name="InputBox" />
+    </StackPanel>
+</Window>

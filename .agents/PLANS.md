@@ -143,3 +143,21 @@ Record completed tasks, changed files, test results, blockers, and significant d
 ## Next Action
 
 Complete the project foundation and implement the WpfUtilities module.
+
+- 2027-01-01: Repaired Pester setup in `Tests/Import-Xaml.Tests.ps1`.
+  Restored top-level function loading, loaded the shared XAML fixture relative
+  to PSScriptRoot, restored XML immutability assertions, and removed the
+  temporary runspace that isolated the function and returned thread-bound WPF
+  controls to the calling thread. Added a fixture file-loading test and an
+  explicit STA setup diagnostic. Added `Tests/Invoke-Tests.ps1` to launch the
+  suite in a separate STA process with Pester 5.8.0, plus `Tests/README.md` with
+  run instructions. The runner passed all 14 tests on Windows PowerShell 5.1;
+  no windows were shown. Pester required an approved run outside the sandbox
+  because its temporary TestRegistry key is blocked inside the sandbox.
+  PSScriptAnalyzer reported no findings for the runner and two test warnings:
+  the shared xaml fixture is considered unused across Pester scriptblocks, and
+  the existing event handler does not use its evtArgs parameter. Git diff
+  whitespace validation passed. PowerShell 7 and VS Code Integrated Console
+  execution were not verified because no PowerShell 7 executable was found in
+  the inspected installations. Existing module packaging issues remain outside
+  this repair. The user's existing Import-Xaml function edits were preserved.
